@@ -1,0 +1,51 @@
+.frame {
+  width: min(90%, 1000px, max(760px, 120svh));
+  margin: clamp(24px, 4vh, 48px) auto 56px;
+}
+.frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  background: #141211;
+}
+.caption {
+  margin: 24px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.caption p {
+  color: var(--muted-ink);
+  font: 12px/1.4 var(--code);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.caption h1 {
+  margin-top: 12px;
+  font: 500 clamp(42px, 5vw, 64px)/.97 var(--serif);
+  letter-spacing: -.055em;
+}
+.caption span { color: var(--verm); }
+.caption a {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  background: var(--ink);
+  color: white;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 4px;
+}
+.caption a:hover { background: #ad3215; }
+.frame details {
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+  color: var(--muted-ink);
+  font-size: 14px;
+}
+.frame summary { cursor: pointer; width: fit-content; }
+.frame details p { max-width: 70ch; margin-top: 12px; line-height: 1.65; }
