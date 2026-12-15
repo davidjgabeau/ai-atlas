@@ -3,13 +3,7 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
 
-const WARM_ROUTES = [
-  "/companies",
-  "/categories",
-  "/patterns",
-  "/feed",
-  "/insights",
-];
+const WARM_ROUTES = ["/weekly", "/trends"];
 
 export function RouteTransitionFeedback() {
   const router = useRouter();

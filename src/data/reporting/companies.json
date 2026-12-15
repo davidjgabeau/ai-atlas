@@ -123,7 +123,7 @@
   },
   {
     "slug": "americas-innovation-corporation",
-    "name": "AIC  -  America’s Innovation Corporation",
+    "name": "AIC (America’s Innovation Corporation)",
     "website_url": "https://www.aic.us/",
     "category": "Industrial & Robotics AI",
     "stage": "Unknown",
@@ -3424,14 +3424,15 @@
     "website_url": "https://www.kalepa.com",
     "category": "Enterprise GTM & RevOps AI",
     "short_description": "Kalepa applies AI to commercial insurance underwriting, helping carriers ingest submissions, analyze risks, prioritize opportunities, and manage portfolios through integrated workflows.",
-    "one_line_thesis": "Kalepa is reimagining the trillion-dollar commercial insurance industry with AI-driven underwriting, using machine learning to score and price commercial risks that have traditionally been managed manually in Outlook",
+    "one_line_thesis": "AI underwriting for commercial insurers",
     "nyc_presence": "NYC company/team; street address needs separate evidence",
     "source_urls": [
       "https://www.kalepa.com",
-      "https://www.kalepa.com/careers"
+      "https://www.kalepa.com/careers",
+      "https://kalepa.com/news-posts/kalepa-raises-75-million-series-b"
     ],
-    "verified_at": "2026-11-04",
-    "review_scope": "Current AI product, canonical company identity, and supported NYC operations. Funding stage and amounts were not rechecked.",
+    "verified_at": "2026-12-15",
+    "review_scope": "Funding and product update. NYC presence reviewed in November 2026.",
     "notes": "Strict NYC inclusion reviewed against current company product/careers sources. Office occupancy and street address require separate evidence; a mailing address is not a pin.",
     "added_at": "2026-11-04T08:20:04.353508+00:00",
     "blurb_audit": {
@@ -3441,7 +3442,13 @@
       "review_status": "Source checked",
       "original_source_url": "https://www.kalepa.com"
     },
-    "publication_review": "publish"
+    "publication_review": "publish",
+    "stage": "Series B",
+    "funding_round": "Series B",
+    "funding_amount": "$75M",
+    "funding_date": "2026-11-05",
+    "lead_investor": "",
+    "total_raised": ""
   },
   {
     "slug": "kay-ai",
@@ -6022,6 +6029,40 @@
     "publication_review": "publish"
   },
   {
+    "slug": "scaledown",
+    "name": "ScaleDown",
+    "website_url": "https://scaledown.ai/",
+    "category": "Model Tools & Dev Platform",
+    "short_description": "ScaleDown builds small models that classify tickets, extract fields from documents and summarize text through a single API.",
+    "one_line_thesis": "Specialized models for routine AI tasks",
+    "founders": [
+      {
+        "name": "Neal Patel",
+        "title": "Co-founder & CEO"
+      },
+      {
+        "name": "Soham Chatterjee",
+        "title": "Co-founder & CTO"
+      }
+    ],
+    "nyc_presence": "New York-based research lab, per company announcement",
+    "source_urls": [
+      "https://scaledown.ai/",
+      "https://alleywatch.com/2026/12/the-new-york-tech-daily-funding-report-12-15-2026/",
+      "https://finance.yahoo.com/technology/ai/articles/scaledown-raises-5m-pre-seed-130000487.html"
+    ],
+    "added_at": "2026-12-15T19:07:24.517Z",
+    "publication_review": "publish",
+    "notes": "The company identifies New York as its base. No street address was established.",
+    "stage": "Pre-seed",
+    "funding_round": "Pre-seed",
+    "funding_amount": "$5M",
+    "funding_date": "2026-12-15",
+    "lead_investor": "Menlo Ventures",
+    "verified_at": "2026-12-15",
+    "review_scope": "Product, founders, NYC presence and pre-seed funding."
+  },
+  {
     "slug": "scienaptic-ai",
     "name": "Scienaptic AI",
     "website_url": "https://www.scienaptic.ai/",
@@ -7296,9 +7337,9 @@
     "name": "Zo Computer",
     "website_url": "https://www.zo.computer/",
     "category": "Personal AI",
-    "stage": "Unknown",
-    "short_description": "Zo gives people an always-on cloud computer where an AI assistant can work with files, build applications, run tasks, and automate ongoing projects.",
-    "one_line_thesis": "An always-on computer for your AI",
+    "stage": "Series A",
+    "short_description": "Zo provides cloud computers where people and AI agents share files, run software and automate tasks under a common permission system.",
+    "one_line_thesis": "Shared cloud computers for people and AI agents",
     "founders": [
       {
         "name": "Rob Cheung",
@@ -7314,9 +7355,10 @@
       "https://www.zo.computer/",
       "https://www.zo.computer/team",
       "https://www.zo.computer/reference/information/privacy-policy",
-      "https://luma.com/jo6qcual"
+      "https://luma.com/jo6qcual",
+      "https://www.zo.computer/blog/series-a"
     ],
-    "verified_at": "2026-11-03",
+    "verified_at": "2026-12-15",
     "notes": "Formerly Substrate; current brand is Zo Computer. Team explicitly operates in Brooklyn and San Francisco. A corporate registry mirror lists a different Cook Street address; retained current company-published Grattan address and corroborating company event.",
     "blurb_audit": {
       "identity_status": "Current company",
@@ -7336,6 +7378,12 @@
     ],
     "added_at": "2026-11-04T08:27:00.091218+00:00",
     "storage_category": "AI-Native Consumer & Social",
-    "publication_review": "publish"
+    "publication_review": "publish",
+    "funding_round": "Series A",
+    "funding_amount": "$20M",
+    "funding_date": "2026-12-07",
+    "lead_investor": "Decibel",
+    "review_scope": "Funding and product update. NYC presence reviewed in November 2026.",
+    "total_raised": "$28.5M"
   }
 ]

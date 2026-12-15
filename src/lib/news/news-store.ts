@@ -77,7 +77,7 @@ function normalizeNewsItem(row: NewsItemRow): NewsItem | null {
     source_name: safeString(row.source_name, getDomain(sourceUrl)),
     source_domain: safeString(row.source_domain, getDomain(sourceUrl)),
     published_at: optionalString(row.published_at),
-    discovered_at: safeString(row.discovered_at, new Date().toISOString()),
+    discovered_at: safeString(row.discovered_at, ""),
     scope: row.scope === "nyc" ? "nyc" : "broad",
     topic: safeString(row.topic, "AI"),
     relevance_score:

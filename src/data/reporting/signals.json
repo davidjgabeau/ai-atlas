@@ -1,5 +1,35 @@
 [
   {
+    "company_slug": "kalepa",
+    "type": "funding",
+    "title": "Kalepa raises $75M for insurance software",
+    "summary": "Kalepa announced a Series B to expand its AI tools for underwriting, pricing and portfolio management.",
+    "source_url": "https://kalepa.com/news-posts/kalepa-raises-75-million-series-b",
+    "source_name": "Kalepa",
+    "occurred_at": "2026-11-05",
+    "verified_at": "2026-12-15"
+  },
+  {
+    "company_slug": "zo-computer",
+    "type": "funding",
+    "title": "Zo announces a $20M Series A and launches Zo Cloud",
+    "summary": "Zo is moving beyond individual cloud computers. Teams can now share files, compute and permissions with multiple AI agents.",
+    "source_url": "https://www.zo.computer/blog/series-a",
+    "source_name": "Zo Computer",
+    "occurred_at": "2026-12-07",
+    "verified_at": "2026-12-15"
+  },
+  {
+    "company_slug": "scaledown",
+    "type": "funding",
+    "title": "ScaleDown raises $5M to build smaller AI models",
+    "summary": "The New York lab plans to add computing capacity and train more task-specific models with the pre-seed round led by Menlo Ventures.",
+    "source_url": "https://finance.yahoo.com/technology/ai/articles/scaledown-raises-5m-pre-seed-130000487.html",
+    "source_name": "ScaleDown via Business Wire",
+    "occurred_at": "2026-12-15",
+    "verified_at": "2026-12-15"
+  },
+  {
     "company_slug": "modal",
     "type": "funding",
     "title": "Modal raises $750M Series D",

@@ -9,12 +9,14 @@ async function get(path) {
 const embed = await (await get('/api/embed/atlas')).json();
 assert.ok(embed.companies.length > 0, 'The public directory is empty');
 const home = await (await get('/')).text();
-assert.match(home, /Latest Additions/);
-assert.match(home, /Profiles synced/);
+assert.match(home, /Company directory/);
+assert.match(home, /Weekly brief/);
 assert.doesNotMatch(home, /No recent additions yet/);
+const directory = await (await get("/api/research")).json();
+assert.ok(directory.companies.length >= embed.companies.length);
 const paths = [...new Set([
-  '/companies?sort=recent', '/categories', '/patterns', '/feed', '/jobs', '/ask', '/submit', '/mcp', '/sitemap.xml',
-  ...embed.companies.map((company) => `/companies/${company.slug}`),
+  '/weekly', '/weekly/feed.xml', '/trends', '/research', '/companies?sort=recent', '/categories', '/patterns', '/feed', '/jobs', '/ask', '/submit', '/mcp', '/sitemap.xml',
+  ...directory.companies.map((company) => `/companies/${company.slug}`),
   ...embed.categories.map((category) => `/categories/${category.slug}`),
   ...embed.patterns.map((pattern) => `/patterns/${pattern.slug}`),
 ])];

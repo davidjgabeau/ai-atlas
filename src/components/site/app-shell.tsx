@@ -1,127 +1,138 @@
 "use client";
-
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
-
-import { AtlasAvatarMark } from "@/components/site/atlas-avatar-mark";
-import { AskHeaderLink } from "@/components/site/ask-header-link";
-import { GlobalSearch } from "@/components/site/global-search";
-import { MobileNavMenu } from "@/components/site/mobile-nav-menu";
-import { ProfileHeaderLink } from "@/components/site/profile-header-link";
-import { SpriteHeaderLink } from "@/components/site/sprite-header-link";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { Menu, Plus, X } from "lucide-react";
+import { contactMailtoHref } from "@/lib/contact";
 import type { Category } from "@/types/market";
 
-const navItems = [
-  { label: "Map", href: "/companies", icon: "globe" as const },
-  { label: "Research", href: "/research", icon: "compass" as const },
-  { label: "Categories", href: "/categories", icon: "grid" as const },
-  { label: "Patterns", href: "/patterns", icon: "compass" as const },
-  { label: "Newsfeed", href: "/feed", icon: "pin" as const },
-  { label: "Jobs", href: "/jobs", icon: "skyline" as const },
-
+const nav = [
+  ["Directory", "/companies"],
+  ["Weekly brief", "/weekly"],
+  ["Trends", "/trends"],
+  ["Office map", "/research"],
+  ["Jobs", "/jobs"],
 ];
-
-type AppShellProps = {
+const extras = [
+  ["Categories", "/categories"],
+  ["News", "/feed"],
+  ["Ask Atlas", "/ask"],
+  ["My profile", "/profile"],
+  ["Methodology", "/trends#method"],
+  ["Contact", contactMailtoHref],
+];
+function Brand() {
+  return (
+    <Link className="brand" href="/" aria-label="AI Atlas NYC home">
+      <svg
+        width="37"
+        height="37"
+        viewBox="0 0 40 40"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+      >
+        <circle cx="20" cy="20" r="18" />
+        <ellipse cx="20" cy="20" rx="9" ry="18" />
+        <path d="M2 20h36M5 10.5q15 4 30 0M5 29.5q15-4 30 0M20 2v36" />
+        <circle
+          cx="28"
+          cy="12"
+          r="5.6"
+          fill="#f34a22"
+          stroke="#fff"
+          strokeWidth="1.4"
+        />
+      </svg>
+      AI Atlas NYC
+    </Link>
+  );
+}
+export function AppShell({
+  children,
+  rightPanel,
+}: {
   children: ReactNode;
   rightPanel?: ReactNode;
   search?: string;
-  onSearchChange?: (value: string) => void;
+  onSearchChange?: (v: string) => void;
   activeCategory?: Category | "all";
-  onCategorySelect?: (category: Category) => void;
-};
-
-export function AppShell(props: AppShellProps) {
-  const { children, rightPanel, search, onSearchChange } = props;
-  const [localSearch, setLocalSearch] = useState("");
-  const searchValue = search ?? localSearch;
-  const setSearchValue = onSearchChange ?? setLocalSearch;
-
+  onCategorySelect?: (v: Category) => void;
+}) {
+  const path = usePathname();
+  const [open, setOpen] = useState(false);
   return (
-    <div className="min-h-screen bg-transparent text-[#181818]">
-      <PublicationHeader search={searchValue} onSearchChange={setSearchValue} />
+    <div className="publication">
+      <header
+        className="mast"
+        onKeyDown={(e) => {
+          if (e.key === "Escape") setOpen(false);
+        }}
+      >
+        <div className="wrap">
+          <Brand />
+          <nav
+            aria-label="Main navigation"
+            id="main-nav"
+            className={open ? "expanded" : ""}
+          >
+            {nav.map(([name, url]) => (
+              <Link
+                key={url}
+                onClick={() => setOpen(false)}
+                href={url}
+                aria-current={
+                  path.startsWith(url) || (path === "/" && url === "/companies")
+                    ? "page"
+                    : undefined
+                }
+              >
+                {name}
+              </Link>
+            ))}
+            <Link href="/profile" className="phone-only">
+              My profile
+            </Link>
+          </nav>
+          <Link href="/submit" className="suggest">
+            <Plus size={16} />
+            Submit company
+          </Link>
+          <button
+            type="button"
+            className="phone-only burger"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="main-nav"
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
+      </header>
       <div
-        className={cn(
-          "min-w-0",
-          rightPanel &&
-            "mx-auto grid w-full max-w-[1280px] md:grid-cols-[minmax(0,1fr)_360px] xl:grid-cols-[minmax(0,1fr)_390px]",
-        )}
+        className={
+          rightPanel
+            ? "mx-auto grid max-w-7xl md:grid-cols-[minmax(0,1fr)_360px]"
+            : ""
+        }
       >
         {children}
         {rightPanel}
       </div>
-    </div>
-  );
-}
-
-function PublicationHeader({
-  search,
-  onSearchChange,
-}: {
-  search: string;
-  onSearchChange: (value: string) => void;
-}) {
-  const pathname = usePathname();
-
-  return (
-    <header className="sticky top-0 z-50 border-b border-[#E7E1D8] bg-[rgb(248_246_241_/_0.94)] backdrop-blur-md">
-      <div className="editorial-container flex h-16 items-center gap-3 sm:gap-5">
-        <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="AI Atlas NYC home">
-          <AtlasAvatarMark size="sm" />
-          <span className="leading-tight">
-            <span className="siteWordmark block text-[18px]">
-              AI Atlas NYC
-            </span>
-          </span>
-        </Link>
-
-        <GlobalSearch
-          id="app-search"
-          value={search}
-          onValueChange={onSearchChange}
-          className="hidden min-w-[260px] flex-1 md:block lg:max-w-[420px]"
-          inputClassName="h-10 rounded-md border-[#E7E1D8] bg-[#FBFAF7] pl-9 text-sm text-[#181818] shadow-none placeholder:text-[#9B948A] focus:border-[#CFC7BC] focus:ring-0 focus-visible:border-[#9A3D2B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9A3D2B]"
-        />
-
-        <nav aria-label="Primary" className="ml-auto hidden items-center gap-3 2xl:flex">
-          {navItems.map((item) => {
-            const active =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname === item.href || pathname.startsWith(`${item.href}/`);
-
-            return (
-              <SpriteHeaderLink
-                key={item.href}
-                href={item.href}
-                icon={item.icon}
-                label={item.label}
-                active={active}
-              />
-            );
-          })}
-          <AskHeaderLink active={pathname === "/ask"} />
-        </nav>
-
-        <div className="ml-auto flex shrink-0 items-center gap-2 2xl:ml-0">
-          <ProfileHeaderLink className="inline-flex" compact />
-          <MobileNavMenu />
+      <footer className="end">
+        <div className="wrap">
+          <Brand />
+          <nav aria-label="More links">
+            {extras.map(([name, url]) => (
+              <Link key={name} href={url}>
+                {name}
+              </Link>
+            ))}
+          </nav>
         </div>
-
-        <Button asChild className="hidden app-primary-button 2xl:inline-flex">
-          <Link href="/submit">Submit Company</Link>
-        </Button>
-      </div>
-
-      <GlobalSearch
-        id="app-search-mobile"
-        value={search}
-        onValueChange={onSearchChange}
-        className="mx-5 my-4 md:hidden"
-        inputClassName="h-12 rounded-md border-[#E7E1D8] bg-[#FBFAF7] pl-9 text-[16px] text-[#181818] shadow-none placeholder:text-[#9B948A] focus:border-[#CFC7BC] focus:ring-0 focus-visible:border-[#9A3D2B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9A3D2B]"
-      />
-    </header>
+      </footer>
+    </div>
   );
 }

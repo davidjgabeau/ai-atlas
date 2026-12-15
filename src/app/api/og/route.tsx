@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { ImageResponse } from "next/og";
 import type React from "react";
 
@@ -7,7 +8,10 @@ import {
   formatAiStartupCount,
   formatCompanyCount,
 } from "@/lib/companies/formatCompanyCount";
-import { getCompanyBySlugFromData, getPublishedCompanies } from "@/lib/supabase/market-data";
+import {
+  getCompanyBySlugFromData,
+  getPublishedCompanies,
+} from "@/lib/supabase/market-data";
 import { shareCta, siteName } from "@/lib/seo/shareMetadata";
 import type { Category, Company } from "@/types/market";
 
@@ -26,10 +30,13 @@ const categorySpritePaths: Record<Category, string> = {
   "Media, Ads & Creative AI": "/avatars/categories/media-ads-creative-ai.png",
   "Health & Clinical AI": "/avatars/categories/health-clinical-ai.png",
   "Life Sciences AI": "/avatars/categories/life-sciences-ai.png",
-  "AI-Native Consumer & Social": "/avatars/categories/ai-native-consumer-social.png",
+  "AI-Native Consumer & Social":
+    "/avatars/categories/ai-native-consumer-social.png",
   "Agent Infrastructure": "/avatars/categories/agent-infrastructure.png",
-  "Model Tools & Dev Platform": "/avatars/categories/model-tools-dev-platform.png",
-  "Enterprise GTM & RevOps AI": "/avatars/categories/enterprise-gtm-revops-ai.png",
+  "Model Tools & Dev Platform":
+    "/avatars/categories/model-tools-dev-platform.png",
+  "Enterprise GTM & RevOps AI":
+    "/avatars/categories/enterprise-gtm-revops-ai.png",
   "Data & Memory Layer": "/avatars/categories/data-memory-layer.png",
   "Personal AI": "/avatars/categories/personal-ai.png",
 };
@@ -40,6 +47,66 @@ export async function GET(request: Request) {
   const categorySlug = searchParams.get("category");
   const page = searchParams.get("page") ?? "home";
 
+  if (
+    !companySlug &&
+    !categorySlug &&
+    ["home", "companies", "trends", "weekly", "research", "jobs"].includes(page)
+  ) {
+    const titles: Record<string, string> = {
+      home: "AI in New York",
+      companies: "Company directory",
+      trends: "NYC AI trends",
+      weekly: "Weekly brief",
+      research: "Office map",
+      jobs: "NYC AI jobs",
+    };
+    const sky = await readFile(process.cwd() + "/public/skyline.jpg");
+    return imageResponse(
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          flexDirection: "column",
+          background: "white",
+          color: "#122943",
+          paddingTop: 35,
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            fontSize: 35,
+            marginLeft: 66,
+            fontWeight: 700,
+          }}
+        >
+          AI Atlas NYC
+        </div>
+        <div
+          style={{
+            display: "flex",
+            fontSize: 94,
+            letterSpacing: -6,
+            marginLeft: 60,
+            marginTop: 15,
+            fontWeight: 700,
+          }}
+        >
+          {titles[page]}
+          <span style={{ color: "#ef4522" }}>.</span>
+        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element -- next/og embeds supplied image bytes. */}
+        <img
+          alt=""
+          width={1200}
+          height={400}
+          src={"data:image/jpeg;base64," + sky.toString("base64")}
+          style={{ position: "absolute", bottom: 0, right: 0 }}
+        />
+      </div>,
+    );
+  }
   if (companySlug) {
     const company = await getCompanyBySlugFromData(companySlug);
     if (company) {
@@ -76,12 +143,15 @@ export async function GET(request: Request) {
   const companies = await getPublishedCompanies();
   const stats = getCompanyStats(companies);
 
-  const pageCards: Record<string, {
-    title: string;
-    body: string;
-    meta: string;
-    spritePath: string;
-  }> = {
+  const pageCards: Record<
+    string,
+    {
+      title: string;
+      body: string;
+      meta: string;
+      spritePath: string;
+    }
+  > = {
     research: {
       title: "Find New York's AI companies.",
       body: `${stats.totalCompanies} companies across stages. Sourced offices, dated signals, and public-interest reporting resources.`,
@@ -157,7 +227,8 @@ function imageResponse(element: React.ReactElement) {
   return new ImageResponse(element, {
     ...size,
     headers: {
-      "Cache-Control": "public, max-age=300, s-maxage=86400, stale-while-revalidate=86400",
+      "Cache-Control":
+        "public, max-age=300, s-maxage=86400, stale-while-revalidate=86400",
     },
   });
 }
@@ -173,7 +244,10 @@ function getCompanyCard({
     origin,
     eyebrow: shareCta,
     title: company.name,
-    body: company.generated?.hook || company.one_line_thesis || company.short_description,
+    body:
+      company.generated?.hook ||
+      company.one_line_thesis ||
+      company.short_description,
     meta: `${company.category} · ${company.stage}`,
     spritePath: categorySpritePaths[company.category],
   });
@@ -373,5 +447,8 @@ function truncateForCard(value: string, maxLength: number) {
   const clean = value.replace(/\s+/g, " ").trim();
   if (clean.length <= maxLength) return clean;
 
-  return `${clean.slice(0, maxLength - 1).replace(/\s+\S*$/, "").trim()}...`;
+  return `${clean
+    .slice(0, maxLength - 1)
+    .replace(/\s+\S*$/, "")
+    .trim()}...`;
 }

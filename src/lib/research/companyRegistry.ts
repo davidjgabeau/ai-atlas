@@ -22,6 +22,7 @@ export function mergeReviewedCompanyRows<T extends Partial<Company>>(rows: T[]):
       created_at: review.added_at, status: "published",
       discoveryReason: { trigger: "manual", sourceEventIds: [], sourceUrls: review.source_urls, confidence: "high", notes: review.notes },
     } as Partial<Company>);
+    record.updated_at = review.verified_at || review.added_at;
     record.generated.hook = review.one_line_thesis;
     record.recent_activity_text = "";
     return record as unknown as T;

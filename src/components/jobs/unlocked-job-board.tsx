@@ -44,7 +44,7 @@ const recencyOptions = [
 ] as const;
 
 const sortOptions = [
-  { value: "newest", label: "Newest listed" },
+  { value: "newest", label: "Recently posted or seen" },
   { value: "company", label: "Company" },
   { value: "role", label: "Role" },
 ] as const;
@@ -123,7 +123,7 @@ export function UnlockedJobBoard({ jobs, error }: UnlockedJobBoardProps) {
                 options={[{ value: allValue, label: "All orgs" }, ...departmentOptions]}
               />
               <JobFilterSelect
-                label="Listed"
+                label="Posted"
                 value={recencyFilter}
                 onValueChange={setRecencyFilter}
                 options={recencyOptions}
@@ -179,7 +179,7 @@ export function UnlockedJobBoard({ jobs, error }: UnlockedJobBoardProps) {
                 No roles match those filters.
               </p>
               <p className="mt-3 max-w-[620px] text-sm leading-[1.7] text-[#5F5A52]">
-                Try a broader company, org, or listed-date filter.
+                Try a broader company, org, or posting date filter.
               </p>
               <Button
                 type="button"
@@ -304,7 +304,7 @@ function JobRow({ job, index }: { job: CompanyJobWithCompany; index: number }) {
           <span aria-hidden="true">·</span>
           <span className="inline-flex items-center gap-1">
             <Clock3 className="size-3.5" />
-            Listed {formatRelativeUpdate(listedAt)}
+            {job.posted_at ? "Posted" : "Last seen"} {formatRelativeUpdate(job.posted_at ? listedAt : job.last_seen_at)}
           </span>
         </div>
         {companySummary || roleSummary ? (
@@ -363,8 +363,9 @@ function getDepartmentOptions(jobs: CompanyJobWithCompany[]) {
 function isWithinRecency(job: CompanyJobWithCompany, recency: string) {
   if (recency === allValue) return true;
 
-  const listedAt = new Date(getJobListedAt(job)).getTime();
-  if (Number.isNaN(listedAt)) return true;
+  if (!job.posted_at) return false;
+  const listedAt = new Date(job.posted_at).getTime();
+  if (Number.isNaN(listedAt) || listedAt > Date.now()) return false;
 
   const ageMs = Date.now() - listedAt;
   if (recency === "day") return ageMs <= 24 * 60 * 60 * 1000;

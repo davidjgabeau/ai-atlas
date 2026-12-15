@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Newsreader } from "next/font/google";
 import { Suspense } from "react";
 
-import { MobileBottomNav } from "@/components/site/mobile-bottom-nav";
 import { RouteTransitionFeedback } from "@/components/site/route-transition-feedback";
-import { CursorCompanion } from "@/components/ui/CursorCompanion";
 import { SEO_DEFAULTS } from "@/lib/seo/config";
 import {
   absoluteUrl,
@@ -15,6 +13,7 @@ import {
 } from "@/lib/seo/shareMetadata";
 
 import "./globals.css";
+import "./atlas.css";
 
 const geist = Geist({
   variable: "--font-geist",
@@ -40,6 +39,7 @@ export const metadata: Metadata = {
   keywords: [...SEO_DEFAULTS.keywords],
   alternates: {
     canonical: absoluteUrl("/"),
+    types: { "application/rss+xml": "/weekly/feed.xml" },
   },
   openGraph: {
     title: SEO_DEFAULTS.defaultTitle,
@@ -82,25 +82,25 @@ export const metadata: Metadata = {
     capable: true,
   },
   other: {
-    "theme-color": "#F8F6F1",
+    "theme-color": "#faf9f5",
     "og:cta": shareCta,
   },
   icons: {
     icon: [
       {
-        url: "/favicon.ico",
-        sizes: "16x16 32x32 48x48 64x64",
+        url: "/atlas.svg",
+        type: "image/svg+xml",
       },
       {
-        url: "/icons/globe.png",
-        sizes: "64x64",
+        url: "/touch-icon.png",
+        sizes: "180x180",
         type: "image/png",
       },
     ],
     apple: [
       {
-        url: "/icons/globe.png",
-        sizes: "64x64",
+        url: "/touch-icon.png",
+        sizes: "180x180",
         type: "image/png",
       },
     ],
@@ -129,13 +129,11 @@ export default function RootLayout({
       lang="en"
       className={`${geist.variable} ${newsreader.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[var(--app-bg)] pb-16 text-[#181818] md:pb-0">
+      <body className="min-h-full bg-[var(--app-bg)] text-[#181818]">
         <Suspense fallback={null}>
           <RouteTransitionFeedback />
         </Suspense>
         {children}
-        <MobileBottomNav />
-        <CursorCompanion />
       </body>
     </html>
   );

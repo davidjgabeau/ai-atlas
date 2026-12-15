@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BriefcaseBusiness } from "lucide-react";
+
 
 import { JobsGateAuthReturn } from "@/components/jobs/jobs-gate-board";
 import { UnlockedJobBoard } from "@/components/jobs/unlocked-job-board";
@@ -40,31 +40,14 @@ export default async function JobsPage() {
 
   return (
     <PublicShell>
-      <section className="hero">
-        <div className="editorial-container py-7 sm:py-12">
-          <div className="flex max-w-[780px] flex-col gap-3 sm:gap-4">
-            <div className="flex items-center gap-2">
-              <span className="grid size-8 place-items-center rounded-md border border-[#E7E1D8] bg-[#FBFAF7] text-[#9A3D2B]">
-                <BriefcaseBusiness className="size-4" />
-              </span>
-              <p className="editorial-label">Jobs</p>
-            </div>
-            <h1 className="font-heading text-[clamp(36px,10.5vw,46px)] font-medium leading-[0.97] tracking-[0] text-[#181818] sm:text-[clamp(40px,5vw,64px)]">
-              Roles at NYC AI Companies
-            </h1>
-            <p className="max-w-[640px] text-[16px] leading-[1.45] text-[#5F5A52] sm:text-[18px] sm:leading-[1.55]">
-              A simple hiring board for people exploring the teams building
-              across the AI Atlas map.
-            </p>
-            <JobsProofLine stats={jobStats} />
-          </div>
-        </div>
+      <section className="atlas wrap pt-12 pb-6">
+        <h1 className="text-[clamp(42px,5vw,68px)]">Jobs at NYC AI companies<span className="accent">.</span></h1>
+        <JobsProofLine stats={jobStats} />
       </section>
-
       <section className="bg-section">
-        <div className="editorial-container py-4 sm:py-10">
+        <div className="wrap py-5">
           <JobsGateAuthReturn isSignedIn={isSignedIn} />
-          <p className="mb-5 text-sm leading-6 text-[#777166]">Public employer listings seen in the past 14 days, capped at 1,000. Verify openings on the employer’s site before citing or applying. No sign-in required.</p>
+          <p className="mb-5 text-sm leading-6 text-[#777166]">Listings seen in the past 14 days, capped at 1,000. Roles may be outside NYC. Check the employer’s site for availability.</p>
           <UnlockedJobBoard jobs={unlockedJobs} error={error} />
         </div>
       </section>
@@ -76,7 +59,7 @@ function JobsProofLine({ stats }: { stats: CompanyJobStats }) {
   if (stats.openRoles <= 0 || stats.companiesHiring <= 0) return null;
 
   return (
-    <p className="max-w-[640px] border-t border-[#E7E1D8] pt-4 text-sm font-medium leading-[1.6] text-[#66625C]">
+    <p className="pt-4 text-sm font-medium leading-[1.6] text-[#66625C]">
       <span className="text-[#181818]">{formatRoleCount(stats.openRoles)}</span>{" "}
       across{" "}
       <span className="text-[#181818]">

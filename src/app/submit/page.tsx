@@ -21,16 +21,13 @@ export default function SubmitCompanyPage() {
       <section className="hero">
         <div className="mx-auto w-full max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
           <p className="text-xs font-medium uppercase tracking-[0.01em] text-[#7A746C]">
-            Founder signal
+            Directory submissions
           </p>
           <h1 className="mt-3 max-w-[680px] font-heading text-[clamp(40px,5vw,64px)] font-medium leading-[0.95] tracking-[0] text-[#181818]">
             Submit your NYC AI company.
           </h1>
           <p className="mt-5 max-w-[680px] text-base leading-[1.6] text-[#5F5A52]">
-            Get considered for the NYC AI company directory, featured picks,
-            and editorial signals. Share what you are building, who it helps,
-            and why the scene should know about it. Create a lightweight
-            profile first so we know who submitted it.
+            Tell us what the company builds and how its team works in New York City. We review submissions before listing them. A profile lets us follow up with you.
           </p>
         </div>
       </section>

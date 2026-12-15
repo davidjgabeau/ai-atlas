@@ -1,48 +1,38 @@
-import type { Metadata } from "next";
-
-import { MarketMapClient } from "@/components/market-map/market-map-client";
+import { Directory } from "@/components/atlas/directory";
+import { PublicShell } from "@/components/site/public-shell";
 import { JsonLd } from "@/components/seo/JsonLd";
-import {
-  createShareMetadata,
-  getShareImageUrl,
-} from "@/lib/seo/shareMetadata";
-import {
-  collectionPageSchema,
-  companyCollectionItems,
-} from "@/lib/seo/schema";
+import { collectionPageSchema, companyCollectionItems } from "@/lib/seo/schema";
+import { createShareMetadata, getShareImageUrl } from "@/lib/seo/shareMetadata";
 import { getPublishedCompanies } from "@/lib/supabase/market-data";
-
-export async function generateMetadata(): Promise<Metadata> {
-  return createShareMetadata({
-    title: "NYC AI Company Map",
-    description:
-      "Browse NYC AI companies for founders, seed investors, VCs, operators, and analysts by category, stage, buyer, workflow, and product surface.",
-    path: "/companies",
-    image: getShareImageUrl({ page: "companies" }),
-  });
-}
-
-export default async function CompaniesPage({
-  searchParams,
-}: {
-  searchParams?: Promise<{ q?: string; search?: string; sort?: string }>;
-}) {
-  const params = await searchParams;
-  const initialSearch = params?.q ?? params?.search ?? "";
-  const companies = await getPublishedCompanies();
-
+import { getAtlas } from "@/lib/atlas/data";
+export const dynamic = "force-dynamic";
+const description =
+  "Explore New York City’s AI companies by stage, sector, founder and office location.";
+export const metadata = createShareMetadata({
+  title: "NYC AI Company Directory",
+  description,
+  path: "/companies",
+  image: getShareImageUrl({ page: "companies" }),
+});
+export default async function Companies() {
+  const { directory } = await getAtlas();
   return (
-    <>
+    <PublicShell>
       <JsonLd
         data={collectionPageSchema({
-          name: "NYC AI Company Map",
-          description:
-            "Browse NYC AI companies for founders, seed investors, VCs, operators, and analysts by category, stage, buyer, workflow, and product surface.",
+          name: "NYC AI Company Directory",
+          description,
           url: "https://aiatlas.nyc/companies",
-          items: companyCollectionItems(companies),
+          items: companyCollectionItems(
+            await getPublishedCompanies(),
+            directory.length,
+          ),
         })}
       />
-      <MarketMapClient companies={companies} initialSearch={initialSearch} initialSort={params?.sort === "recent" ? "recent" : "name"} />
-    </>
+      <div className="atlas standalone">
+        <h1 className="sr-only">AI companies in New York City</h1>
+        <Directory entries={directory} />
+      </div>
+    </PublicShell>
   );
 }

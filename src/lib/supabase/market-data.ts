@@ -62,7 +62,7 @@ const MARKET_DATA_CACHE_SECONDS = 300;
 
 const getCachedMarketCompanyRows = unstable_cache(
   getMarketCompanyRows,
-  ["market-company-rows", "public-overlays-2026-05-21"],
+  ["market-company-rows", "public-overlays-2026-12-15"],
   {
     revalidate: MARKET_DATA_CACHE_SECONDS,
     tags: [MARKET_COMPANIES_CACHE_TAG],
@@ -360,7 +360,7 @@ export function normalizeCompany(row: CompanyRow): Company {
     is_featured: Boolean(row.is_featured),
     is_breakout: Boolean(row.is_breakout),
     status: normalizeCompanyStatus(row.status),
-    created_at: safeString(row.created_at, now),
+    created_at: safeString(row.created_at, ""),
     updated_at: safeString(row.updated_at, now),
     generated: createFallbackGenerated(row),
     discoveryReason: normalizeDiscoveryReason(
