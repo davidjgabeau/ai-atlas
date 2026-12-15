@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
 
-
 import { JobsGateAuthReturn } from "@/components/jobs/jobs-gate-board";
 import { UnlockedJobBoard } from "@/components/jobs/unlocked-job-board";
 import { PublicShell } from "@/components/site/public-shell";
 import { formatRelativeUpdate } from "@/lib/date/formatRelativeUpdate";
-import {
-  createShareMetadata,
-  getShareImageUrl,
-} from "@/lib/seo/shareMetadata";
+import { createShareMetadata, getShareImageUrl } from "@/lib/seo/shareMetadata";
 import {
   type CompanyJobStats,
   getCompanyJobsForViewer,
@@ -35,19 +31,60 @@ export default async function JobsPage() {
       getPublicCompanyJobs(),
     ]);
 
-  const unlockedJobs = isSignedIn ? jobs : publicJobs;
+  const unlockedJobs = (isSignedIn ? jobs : publicJobs).map(
+    ({
+      id,
+      company_id,
+      title,
+      department,
+      location,
+      role_summary,
+      source_url,
+      posted_at,
+      discovered_at,
+      last_seen_at,
+      company,
+    }) => ({
+      id,
+      company_id,
+      title,
+      department,
+      location,
+      role_summary,
+      source_url,
+      posted_at,
+      discovered_at,
+      last_seen_at,
+      raw: {},
+      company: company
+        ? {
+            name: company.name,
+            category: company.category,
+            logo_url: company.logo_url,
+            website_url: company.website_url,
+            short_description: company.short_description,
+            one_line_thesis: company.one_line_thesis,
+          }
+        : undefined,
+    }),
+  );
   const jobStats = isSignedIn ? getStatsFromJobs(jobs) : publicJobStats;
 
   return (
     <PublicShell>
       <section className="atlas wrap pt-12 pb-6">
-        <h1 className="text-[clamp(42px,5vw,68px)]">Jobs at NYC AI companies<span className="accent">.</span></h1>
+        <h1 className="text-[clamp(42px,5vw,68px)]">
+          Jobs at NYC AI companies<span className="accent">.</span>
+        </h1>
         <JobsProofLine stats={jobStats} />
       </section>
       <section className="bg-section">
         <div className="wrap py-5">
           <JobsGateAuthReturn isSignedIn={isSignedIn} />
-          <p className="mb-5 text-sm leading-6 text-[#777166]">Listings seen in the past 14 days, capped at 1,000. Roles may be outside NYC. Check the employer’s site for availability.</p>
+          <p className="mb-5 text-sm leading-6 text-[#777166]">
+            Listings seen in the past 14 days, capped at 1,000. Roles may be
+            outside NYC. Check the employer’s site for availability.
+          </p>
           <UnlockedJobBoard jobs={unlockedJobs} error={error} />
         </div>
       </section>

@@ -19,19 +19,37 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
-import { formatRelativeUpdate } from "@/lib/date/formatRelativeUpdate";
-import {
-  getJobDepartmentLabel,
-  getJobListedAt,
-} from "@/lib/jobs/jobDisplay";
-import {
-  getCompanyJobSummary,
-  getJobRoleSummary,
-} from "@/lib/jobs/jobSummary";
-import type { CompanyJobWithCompany } from "@/types/market";
+import { label } from "@/lib/atlas/period";
+import { getJobDepartmentLabel, getJobListedAt } from "@/lib/jobs/jobDisplay";
+import { getCompanyJobSummary, getJobRoleSummary } from "@/lib/jobs/jobSummary";
+import type { CompanyJob, Company } from "@/types/market";
+type BoardJob = Pick<
+  CompanyJob,
+  | "id"
+  | "company_id"
+  | "title"
+  | "department"
+  | "location"
+  | "role_summary"
+  | "source_url"
+  | "posted_at"
+  | "discovered_at"
+  | "last_seen_at"
+  | "raw"
+> & {
+  company?: Pick<
+    Company,
+    | "name"
+    | "logo_url"
+    | "website_url"
+    | "category"
+    | "short_description"
+    | "one_line_thesis"
+  >;
+};
 
 type UnlockedJobBoardProps = {
-  jobs: CompanyJobWithCompany[];
+  jobs: BoardJob[];
   error?: string;
 };
 
@@ -50,6 +68,7 @@ const sortOptions = [
 ] as const;
 
 export function UnlockedJobBoard({ jobs, error }: UnlockedJobBoardProps) {
+  const [limit, setLimit] = useState(30);
   const [companyFilter, setCompanyFilter] = useState(allValue);
   const [departmentFilter, setDepartmentFilter] = useState(allValue);
   const [recencyFilter, setRecencyFilter] = useState(allValue);
@@ -95,7 +114,9 @@ export function UnlockedJobBoard({ jobs, error }: UnlockedJobBoardProps) {
             <div>
               <p className="editorial-label">Open roles</p>
               <h2 className="mt-3 editorial-section-title">
-                {jobs.length > 0 ? `${jobs.length} open roles` : "Job board ready"}
+                {jobs.length > 0
+                  ? `${jobs.length} open roles`
+                  : "Job board ready"}
               </h2>
               <p className="mt-2 text-sm leading-[1.6] text-[#5F5A52]">
                 Listings are refreshed daily from company careers pages.
@@ -103,7 +124,7 @@ export function UnlockedJobBoard({ jobs, error }: UnlockedJobBoardProps) {
             </div>
             {lastSeenAt ? (
               <p className="text-sm font-medium text-[#66625C]">
-                Updated {formatRelativeUpdate(lastSeenAt)}
+                Updated {label(lastSeenAt.toISOString(), true)}
               </p>
             ) : null}
           </div>
@@ -114,13 +135,19 @@ export function UnlockedJobBoard({ jobs, error }: UnlockedJobBoardProps) {
                 label="Company"
                 value={companyFilter}
                 onValueChange={setCompanyFilter}
-                options={[{ value: allValue, label: "All companies" }, ...companyOptions]}
+                options={[
+                  { value: allValue, label: "All companies" },
+                  ...companyOptions,
+                ]}
               />
               <JobFilterSelect
                 label="Org"
                 value={departmentFilter}
                 onValueChange={setDepartmentFilter}
-                options={[{ value: allValue, label: "All orgs" }, ...departmentOptions]}
+                options={[
+                  { value: allValue, label: "All orgs" },
+                  ...departmentOptions,
+                ]}
               />
               <JobFilterSelect
                 label="Posted"
@@ -169,9 +196,14 @@ export function UnlockedJobBoard({ jobs, error }: UnlockedJobBoardProps) {
         {jobs.length > 0 ? (
           filteredJobs.length > 0 ? (
             <div className="mt-6 divide-y divide-[#E7E1D8] border-y border-[#E7E1D8]">
-              {filteredJobs.map((job, index) => (
-                <JobRow key={job.id} job={job} index={index} />
+              {filteredJobs.slice(0, limit).map((job) => (
+                <JobRow key={job.id} job={job} />
               ))}
+              {limit < filteredJobs.length && (
+                <button className="more" onClick={() => setLimit(limit + 30)}>
+                  Show more roles ({filteredJobs.length - limit} remaining)
+                </button>
+              )}
             </div>
           ) : (
             <div className="mt-6 rounded-md border border-[#E7E1D8] bg-[#FBFAF7] p-6">
@@ -197,7 +229,8 @@ export function UnlockedJobBoard({ jobs, error }: UnlockedJobBoardProps) {
             </p>
             <p className="mt-3 max-w-[620px] text-sm leading-[1.7] text-[#5F5A52]">
               The daily job sync is active. Roles will appear here as company
-              careers pages publish machine-readable listings or clear job links.
+              careers pages publish machine-readable listings or clear job
+              links.
             </p>
             <Button asChild className="mt-5 app-primary-button">
               <Link href="/companies">
@@ -213,10 +246,15 @@ export function UnlockedJobBoard({ jobs, error }: UnlockedJobBoardProps) {
         <p className="editorial-label">Hiring snapshot</p>
         <dl className="mt-4 grid gap-4 text-sm">
           <SnapshotRow label="Open roles" value={String(jobs.length)} />
-          <SnapshotRow label="Companies hiring" value={String(companiesHiring)} />
+          <SnapshotRow
+            label="Companies hiring"
+            value={String(companiesHiring)}
+          />
           <SnapshotRow
             label="Latest sync"
-            value={lastSeenAt ? formatRelativeUpdate(lastSeenAt) : "Pending"}
+            value={
+              lastSeenAt ? label(lastSeenAt.toISOString(), true) : "Pending"
+            }
           />
         </dl>
       </aside>
@@ -254,7 +292,7 @@ function JobFilterSelect({
   );
 }
 
-function JobRow({ job, index }: { job: CompanyJobWithCompany; index: number }) {
+function JobRow({ job }: { job: BoardJob }) {
   const company = job.company;
   const department = getJobDepartmentLabel(job);
   const listedAt = getJobListedAt(job);
@@ -266,12 +304,12 @@ function JobRow({ job, index }: { job: CompanyJobWithCompany; index: number }) {
       href={job.source_url}
       target="_blank"
       rel="noreferrer"
-      className="companyRow group grid gap-3 py-4 transition hover:bg-[rgb(17_17_17_/_0.025)] md:grid-cols-[44px_minmax(0,1fr)_120px] md:items-start"
-      style={{ animationDelay: `${index * 40}ms` }}
+      className="group grid gap-3 py-4 transition hover:bg-[rgb(17_17_17_/_0.025)] md:grid-cols-[44px_minmax(0,1fr)_120px] md:items-start"
     >
       {company ? (
         <CompanyLogo
-          company={company}
+          logoUrl={company.logo_url}
+          websiteUrl={company.website_url}
           name={company.name}
           category={company.category}
           className="rowSprite size-10 text-xs"
@@ -304,7 +342,8 @@ function JobRow({ job, index }: { job: CompanyJobWithCompany; index: number }) {
           <span aria-hidden="true">·</span>
           <span className="inline-flex items-center gap-1">
             <Clock3 className="size-3.5" />
-            {job.posted_at ? "Posted" : "Last seen"} {formatRelativeUpdate(job.posted_at ? listedAt : job.last_seen_at)}
+            {job.posted_at ? "Posted" : "Last seen"}{" "}
+            {label(job.posted_at ? listedAt : job.last_seen_at, true)}
           </span>
         </div>
         {companySummary || roleSummary ? (
@@ -341,7 +380,7 @@ function SnapshotRow({ label, value }: { label: string; value: string }) {
   );
 }
 
-function getCompanyOptions(jobs: CompanyJobWithCompany[]) {
+function getCompanyOptions(jobs: BoardJob[]) {
   return Array.from(
     new Map(
       jobs
@@ -354,13 +393,13 @@ function getCompanyOptions(jobs: CompanyJobWithCompany[]) {
   ).sort((left, right) => left.label.localeCompare(right.label));
 }
 
-function getDepartmentOptions(jobs: CompanyJobWithCompany[]) {
+function getDepartmentOptions(jobs: BoardJob[]) {
   return Array.from(new Set(jobs.map(getJobDepartmentLabel)))
     .sort((left, right) => left.localeCompare(right))
     .map((department) => ({ value: department, label: department }));
 }
 
-function isWithinRecency(job: CompanyJobWithCompany, recency: string) {
+function isWithinRecency(job: BoardJob, recency: string) {
   if (recency === allValue) return true;
 
   if (!job.posted_at) return false;
@@ -375,11 +414,7 @@ function isWithinRecency(job: CompanyJobWithCompany, recency: string) {
   return true;
 }
 
-function compareJobs(
-  left: CompanyJobWithCompany,
-  right: CompanyJobWithCompany,
-  sortMode: string,
-) {
+function compareJobs(left: BoardJob, right: BoardJob, sortMode: string) {
   if (sortMode === "company") {
     return (
       (left.company?.name ?? "").localeCompare(right.company?.name ?? "") ||
