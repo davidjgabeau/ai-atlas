@@ -10,7 +10,7 @@ import { organizationSchema, websiteSchema } from "@/lib/seo/schema";
 import { createShareMetadata, getShareImageUrl } from "@/lib/seo/shareMetadata";
 export const dynamic = "force-dynamic";
 export const metadata = createShareMetadata({
-  title: "AI in New York | AI Atlas NYC",
+  title: "AI Atlas NYC | Company Directory",
   absoluteTitle: true,
   description:
     "Discover early-stage AI startups and established companies in New York City. Explore the directory, weekly announcements and local industry trends.",
@@ -33,9 +33,7 @@ export default async function Home() {
         <section className="sky">
           <div className="wrap">
             <div className="hero-copy">
-              <h1>
-                AI in New York<span>.</span>
-              </h1>
+              <h1 className="sr-only">AI Atlas NYC company directory</h1>
               <p>
                 Explore <b>{directory.length} AI companies</b> across{" "}
                 {new Set(directory.map((c) => c.category)).size} sectors in New
